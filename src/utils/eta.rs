@@ -47,9 +47,10 @@ impl Eta {
     }
     let elapsed = (Utc::now() - self.start).num_milliseconds() as u64;
     let pretty_elapsed = Eta::pretty_millis(elapsed);
-    let pretty_eta =
-      Eta::pretty_millis((elapsed / self.state as u64 * self.tasks as u64).max(elapsed) - elapsed);
-    let pretty_avg = Eta::pretty_millis(elapsed / self.state as u64);
+    let pretty_eta = Eta::pretty_millis(
+      (elapsed / self.state.max(1) as u64 * self.tasks as u64).max(elapsed) - elapsed,
+    );
+    let pretty_avg = Eta::pretty_millis(elapsed / self.state.max(1) as u64);
     let msg = format!(
       "{} ETA: {pretty_eta} / Elapsed: {pretty_elapsed} / AVG: {pretty_avg} / Done: {}/{}",
       Local::now().format("%Y-%m-%dT%H:%M:%S.%3f"),
@@ -68,11 +69,15 @@ impl Eta {
   }
 
   fn pretty_millis(millis: u64) -> String {
-    Millisecond::from_millis(millis).pretty_with(MillisecondOption {
-      format: OutputFormat::Short,
-      seconds: SecondsOptions::Combine,
-      ..Default::default()
-    })
+    if millis == 0 {
+      format!("0.0s")
+    } else {
+      Millisecond::from_millis(millis).pretty_with(MillisecondOption {
+        format: OutputFormat::Short,
+        seconds: SecondsOptions::Combine,
+        ..Default::default()
+      })
+    }
   }
 
   pub fn finished_task(&mut self) {

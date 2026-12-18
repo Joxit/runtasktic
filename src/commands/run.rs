@@ -110,13 +110,6 @@ impl Run {
       );
     }
 
-    let mut eta = Eta::new(
-      self.eta,
-      self.background,
-      config.stderr.clone(),
-      config.tasks.len() - starts.len(),
-    )?;
-
     for notif_arg in &self.notification {
       notif_arg.config_mut(&mut config);
     }
@@ -163,6 +156,14 @@ impl Run {
         .filter(|(_, reachable)| !*reachable)
         .for_each(|(state, _)| graph_iter.set_done(state));
     }
+
+    let mut eta = Eta::new(
+      self.eta,
+      self.background,
+      config.stderr.clone(),
+      graph_iter.n_todo() as usize,
+    )?;
+
     let start = Local::now();
     loop {
       if graph_iter.has_next()
