@@ -357,6 +357,11 @@ Here is the list of available templates you can use in your messages sended by t
 - `{date.local.now}`: Get current local date time with format in ISO 8601 without offset (e.g. `2017-08-30T11:37:00.000`). Supported globally (including `commands`).
 - `{date.local.today}`: Get current local date with format in ISO 8601 (e.g. `2017-08-30`). Supported globally (including `commands`).
 - `{date.local.time}`: Get current local time with format in ISO 8601 without offset (e.g. `11:37:00.000`). Supported globally (including `commands`).
+- `{config.path}`: Relative path of the configuration file (e.g. `tests/resources/environment.yml`). Supported globally (including `commands`).
+- `{config.dirname}`: Directory name of the configuration file (e.g. `resources`). Supported globally (including `commands`).
+- `{config.filename}`: Filename of the configuration file (e.g. `environment.yml`). Supported globally (including `commands`).
+- `{config.realpath}`: Full path of the configuration file (e.g. `/opt/runtasktic/tests/resources/environment.yml`). Supported globally (including `commands`).
+- `{config.dirpath}`: Full path of the configuration directory (e.g. `/opt/runtasktic/tests/resources/environment.yml`). Supported globally (including `commands`).
 
 ### Configuration examples
 
