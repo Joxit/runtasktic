@@ -377,37 +377,73 @@ impl Notification {
     }
 
     if let Some(slack) = &mut self.slack {
-      slack.channel = templates::replace(&slack.channel, env);
-      slack.url = templates::replace(&slack.url, env);
+      slack.channel = templates::replace(
+        &env
+          .get(self::de::ENV_NOTIFICATION_SLACK_CHANNEL)
+          .unwrap_or(&slack.channel),
+        env,
+      );
+      slack.url = templates::replace(
+        &env
+          .get(self::de::ENV_NOTIFICATION_SLACK_URL)
+          .unwrap_or(&slack.url),
+        env,
+      );
       slack.emoji = slack
         .emoji
         .clone()
         .map(|emoji| templates::replace(&emoji, env));
-      slack.username = slack
-        .username
-        .clone()
-        .map(|username| templates::replace(&username, env));
+      slack.username = slack.username.clone().map(|username| {
+        templates::replace(
+          &env
+            .get(self::de::ENV_NOTIFICATION_SLACK_USERNAME)
+            .unwrap_or(&username),
+          env,
+        )
+      });
     }
 
     if let Some(discord) = &mut self.discord {
-      discord.url = templates::replace(&discord.url, env);
-      discord.username = discord
-        .username
-        .clone()
-        .map(|username| templates::replace(&username, env));
+      discord.url = templates::replace(
+        &env
+          .get(self::de::ENV_NOTIFICATION_DISCORD_URL)
+          .unwrap_or(&discord.url),
+        env,
+      );
+      discord.username = discord.username.clone().map(|username| {
+        templates::replace(
+          &env
+            .get(self::de::ENV_NOTIFICATION_DISCORD_USERNAME)
+            .unwrap_or(&username),
+          env,
+        )
+      });
     }
 
     if let Some(email) = &mut self.mail {
       email.from = email.from.with_environments(env);
       email.to = email.to.with_environments(env);
       email.subject = templates::replace(&email.subject, env);
-      email.smtp.hostname = templates::replace(&email.smtp.hostname, env);
-      email.smtp.secret = templates::replace(&email.smtp.secret, env);
-      email.smtp.username = email
-        .smtp
-        .username
-        .clone()
-        .map(|username| templates::replace(&username, env));
+      email.smtp.hostname = templates::replace(
+        &env
+          .get(self::de::ENV_NOTIFICATION_EMAIL_SMTP_HOSTNAME)
+          .unwrap_or(&email.smtp.hostname),
+        env,
+      );
+      email.smtp.secret = templates::replace(
+        &env
+          .get(self::de::ENV_NOTIFICATION_EMAIL_SMTP_SECRET)
+          .unwrap_or(&email.smtp.secret),
+        env,
+      );
+      email.smtp.username = email.smtp.username.clone().map(|username| {
+        templates::replace(
+          &env
+            .get(self::de::ENV_NOTIFICATION_EMAIL_SMTP_USERNAME)
+            .unwrap_or(&username),
+          env,
+        )
+      });
     };
   }
 }
