@@ -32,6 +32,12 @@ pub struct Exec {
   /// Notification rule to apply `all`, `none`, `<notification provider>`, `<when>` or `<notification provider>:<when>`. Can be repeated or join with comma `,`
   #[arg(long = "notification", value_delimiter = ',')]
   notification: Vec<super::NotificationArg>,
+  /// Override configuration's value for stdout. Use `none` or `/dev/null` to disable output and use `-` for inherit.
+  #[arg(long = "stdout")]
+  stdout: Option<String>,
+  /// Override configuration's value for stderr. Use `none` or `/dev/null` to disable output and use `-` for inherit.
+  #[arg(long = "stderr")]
+  stderr: Option<String>,
   /// Command to execute
   #[arg()]
   command: Vec<String>,
@@ -93,6 +99,9 @@ impl Exec {
     } else {
       (Config::default(), format!("<No Config File Path>"))
     };
+
+    config.set_stdout(&self.stdout.clone());
+    config.set_stderr(&self.stderr.clone());
 
     let task = if let Some(task) = &self.task {
       config

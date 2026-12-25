@@ -54,7 +54,7 @@ impl TaskIter {
       .map(|s| if *s == TaskStatus::InProgress { 1 } else { 0 })
       .sum()
   }
-  
+
   pub fn n_todo(&self) -> i64 {
     self
       .states

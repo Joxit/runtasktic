@@ -50,6 +50,12 @@ pub struct Run {
   /// Show progress with the estimated number of seconds before finishing.
   #[arg(long = "eta")]
   eta: bool,
+  /// Override configuration's value for stdout. Use `none` or `/dev/null` to disable output and use `-` for inherit.
+  #[arg(long = "stdout")]
+  stdout: Option<String>,
+  /// Override configuration's value for stderr. Use `none` or `/dev/null` to disable output and use `-` for inherit.
+  #[arg(long = "stderr")]
+  stderr: Option<String>,
   /// Display debug messages on STDERR
   #[arg(long = "verbose", short = 'v')]
   verbose: bool,
@@ -136,6 +142,9 @@ impl Run {
     if graph.is_cyclic() {
       bail!("Can't execute your configuration. There is a deadlock in your tasks !");
     }
+
+    config.set_stdout(&self.stdout.clone());
+    config.set_stderr(&self.stderr.clone());
 
     let processes: &mut Vec<Option<Process>> = &mut vec![];
     for _ in 0..graph.len() {

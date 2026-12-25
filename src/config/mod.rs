@@ -213,12 +213,10 @@ impl Config {
     if let Some(notification) = &mut config.notification {
       notification.update_environments(&config.environment);
     }
-    if let Some(stdout) = config.stdout {
-      config.stdout = Some(templates::replace(stdout, &config.environment));
-    }
-    if let Some(stderr) = config.stderr {
-      config.stderr = Some(templates::replace(stderr, &config.environment));
-    }
+
+    config.set_stdout(&config.stdout.clone());
+    config.set_stderr(&config.stderr.clone());
+
     if let Some(working_dir) = config.working_dir {
       let working_dir = templates::replace(working_dir, &config.environment);
       if !PathBuf::from(&working_dir).exists() {
@@ -244,6 +242,26 @@ impl Config {
       Some(working_dir.clone())
     } else {
       self.working_dir.clone()
+    }
+  }
+
+  pub fn set_stdout(&mut self, stdout: &Option<String>) {
+    if let Some(stdout) = stdout {
+      if stdout == &format!("-") {
+        self.stdout = None;
+      } else {
+        self.stdout = Some(templates::replace(stdout, &self.environment));
+      }
+    }
+  }
+
+  pub fn set_stderr(&mut self, stderr: &Option<String>) {
+    if let Some(stderr) = stderr {
+      if stderr == &format!("-") {
+        self.stderr = None;
+      } else {
+        self.stderr = Some(templates::replace(stderr, &self.environment));
+      }
     }
   }
 
