@@ -279,6 +279,9 @@ impl Config {
     self.environment.insert("{config.path}".to_string(), path);
     self
       .environment
+      .insert("{config.basename}".to_string(), basename(&filename));
+    self
+      .environment
       .insert("{config.filename}".to_string(), filename);
     self
       .environment
@@ -623,6 +626,14 @@ impl MailAddress {
 
 fn os_str_to_string(os: &Option<&OsStr>) -> String {
   format!("{}", os.unwrap_or_default().display())
+}
+
+fn basename<S: AsRef<str>>(filename: S) -> String {
+  let filename = filename.as_ref().to_string();
+  let split: Vec<&str> = filename.split(".").collect();
+  let len = split.len();
+  let basename: Vec<&str> = split.into_iter().take((len - 1).max(1)).collect();
+  basename.join(".")
 }
 
 #[cfg(test)]
@@ -1099,7 +1110,7 @@ mod test {
     );
     assert_eq!(
       tasks.get("config_relative").unwrap().full_command(),
-      format!("environment.yml resources tests/resources/environment.yml")
+      format!("environment.yml environment resources tests/resources/environment.yml")
     );
     assert!(
       Regex::new(&format!("^/.*/{ENVIRONMENT}$"))
@@ -1112,5 +1123,15 @@ mod test {
         .is_match(&tasks.get("config_dirpath").unwrap().full_command())
     );
     assert_eq!(config.notification, Some(expected_notification));
+  }
+
+  #[test]
+  fn basename() {
+    assert_eq!(super::basename("basename"), "basename");
+    assert_eq!(super::basename("basename.yml"), "basename");
+    assert_eq!(
+      super::basename("basename.with.dots.yaml"),
+      "basename.with.dots"
+    );
   }
 }

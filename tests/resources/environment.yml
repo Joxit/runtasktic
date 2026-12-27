@@ -20,7 +20,7 @@ tasks:
       - '{env.trim}'
   config_relative:
     commands:
-      - '{config.filename} {config.dirname} {config.path}'
+      - '{config.filename} {config.basename} {config.dirname} {config.path}'
   config_realpath:
     commands:
       - '{config.realpath}'

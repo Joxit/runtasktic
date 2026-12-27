@@ -23,6 +23,7 @@ pub fn replace<S: AsRef<str>>(message: S, env: &HashMap<String, String>) -> Stri
     "{config.path}",
     "{config.dirname}",
     "{config.filename}",
+    "{config.basename}",
     "{config.realpath}",
     "{config.dirpath}",
   ]
