@@ -45,9 +45,7 @@ pub struct Tokenizer {
 impl Generate {
   pub fn exec(&self) -> Result<()> {
     let mut config = if let Some(path) = &self.base {
-      Config::from_path(&path)?
-    } else if let Some(path) = super::default_config_path() {
-      Config::from_path(&path)?
+      Config::from_path_raw(&path)?
     } else {
       Config::default()
     };

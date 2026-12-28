@@ -177,11 +177,16 @@ pub struct Messages {
 }
 
 impl Config {
-  pub fn from_path<P: AsRef<Path>>(path: P) -> Result<Self> {
+  pub fn from_path_raw<P: AsRef<Path>>(path: P) -> Result<Self> {
     let yaml = fs::read_to_string(&path)
       .with_context(|| anyhow!("Can't read the config file {}", &path.as_ref().display()))?;
 
-    let mut config: Config = serde_yaml::from_str(&yaml)?;
+    Ok(serde_yaml::from_str(&yaml)?)
+  }
+
+  pub fn from_path<P: AsRef<Path>>(path: P) -> Result<Self> {
+    let mut config: Config = Self::from_path_raw(&path)?;
+
     config.add_config_env(path);
     let file_content = if let Some(file) = &config.env_file {
       fs::read_to_string(file)?
