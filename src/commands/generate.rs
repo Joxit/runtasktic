@@ -30,6 +30,15 @@ pub struct Generate {
   /// Where to store the new configuration, default on stdout
   #[arg(long = "output", short = 'o')]
   output: Option<PathBuf>,
+  /// Set working directory to a new folder
+  #[arg(long = "working-dir")]
+  working_dir: Option<String>,
+  /// set stdout. Use `none` or `/dev/null` to disable output and use `-` for inherit.
+  #[arg(long = "stdout")]
+  stdout: Option<String>,
+  /// set stderr. Use `none` or `/dev/null` to disable output and use `-` for inherit.
+  #[arg(long = "stderr")]
+  stderr: Option<String>,
   /// Command to add in your configuration file.
   /// You can use simple substitution using {} to use the full input line or {1}, {2} to match parts (separated by space)
   #[arg(trailing_var_arg = true)]
@@ -52,6 +61,11 @@ impl Generate {
     config.tasks = HashMap::default();
     config.concurrency = self.concurrency;
     config.on_failure = self.on_failure;
+    if let Some(working_dir) = &self.working_dir {
+      config.working_dir = Some(working_dir.clone());
+    }
+    config.set_stdout(&self.stdout);
+    config.set_stderr(&self.stderr);
     let substitute = self
       .id
       .clone()
