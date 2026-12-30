@@ -27,7 +27,7 @@ pub struct Runtasktic {
 
 impl Runtasktic {
   pub fn display_help(cmd: &str) {
-    let clap = Self::augment_args(Self::command());
+    let clap = Self::command();
     let args = format!("{} {} --help", clap, cmd);
     clap.get_matches_from(args.split(" "));
   }
