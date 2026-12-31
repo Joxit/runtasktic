@@ -1,6 +1,6 @@
 use crate::commands::Command;
 use anyhow::Result;
-use clap::{Args, CommandFactory, Parser};
+use clap::{CommandFactory, Parser};
 
 mod commands;
 mod config;

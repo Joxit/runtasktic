@@ -99,6 +99,12 @@ Options:
       --eta
           Show progress with the estimated number of seconds before finishing
 
+      --stdout <STDOUT>
+          Override configuration's value for stdout. Use `none` or `/dev/null` to disable output and use `-` for inherit
+
+      --stderr <STDERR>
+          Override configuration's value for stderr. Use `none` or `/dev/null` to disable output and use `-` for inherit
+
   -v, --verbose
           Display debug messages on STDERR
 
@@ -137,6 +143,12 @@ Options:
 
       --notification <NOTIFICATION>
           Notification rule to apply `all`, `none`, `<notification provider>`, `<when>` or `<notification provider>:<when>`. Can be repeated or join with comma `,`
+
+      --stdout <STDOUT>
+          Override configuration's value for stdout. Use `none` or `/dev/null` to disable output and use `-` for inherit
+
+      --stderr <STDERR>
+          Override configuration's value for stderr. Use `none` or `/dev/null` to disable output and use `-` for inherit
 
   -v, --verbose
           Display debug messages on STDERR
@@ -198,6 +210,15 @@ Options:
 
   -o, --output <OUTPUT>
           Where to store the new configuration, default on stdout
+
+      --working-dir <WORKING_DIR>
+          Set working directory to a new folder
+
+      --stdout <STDOUT>
+          set stdout. Use `none` or `/dev/null` to disable output and use `-` for inherit
+
+      --stderr <STDERR>
+          set stderr. Use `none` or `/dev/null` to disable output and use `-` for inherit
 
   -h, --help
           Print help (see a summary with '-h')
